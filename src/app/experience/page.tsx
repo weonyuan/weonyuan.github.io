@@ -1,11 +1,22 @@
+import { EDUCATION } from "@/data/site";
+
 export default function ExperiencePage() {
   const roles = [
     {
+      company: "PitchBook",
+      role: "Senior Software Engineer, full stack. Seattle",
+      period: "Mar 2026 — Present",
+      bullets: [
+        "Work on Origin, a deal-sourcing product for early-stage venture investors that launched in November 2026 and covers about 25 million companies.",
+        "Responsible for autocomplete suggestions in Origin's search.",
+      ],
+    },
+    {
       company: "Independent",
       role: "Creator — Breakdown (Personal Finance App)",
-      period: "Nov 2024 — Present",
+      period: "Started Nov 2024",
       bullets: [
-        "Designed and developed a responsive PWA (TypeScript, React, Next.js, Firebase) with real‑time sync and secure authentication.",
+        "Used AI to design and build a responsive PWA in a few weeks (TypeScript, React, Next.js, Firebase) with real‑time sync and secure authentication.",
         "Built dashboards for expense logging and monthly trend insights across mobile and desktop.",
       ],
     },
@@ -43,6 +54,18 @@ export default function ExperiencePage() {
           </article>
         ))}
       </div>
+
+      <h2 className="mt-12 text-2xl font-semibold">Education</h2>
+      <article className="mt-6 rounded-2xl border p-6">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 className="text-lg font-semibold">{EDUCATION.school}</h3>
+            <p className="text-sm text-muted-foreground">{EDUCATION.degree}</p>
+            <p className="text-sm text-muted-foreground">{EDUCATION.minors}</p>
+          </div>
+          <div className="text-xs text-muted-foreground">{EDUCATION.period}</div>
+        </div>
+      </article>
     </section>
   );
 }

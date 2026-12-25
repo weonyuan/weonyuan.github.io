@@ -1,6 +1,9 @@
 "use client";
 import { motion } from "framer-motion";
 import { SITE, PROJECTS } from "@/data/site";
+import { Results } from "@/components/results";
+import { Patents } from "@/components/patents";
+import { About } from "@/components/about";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ExternalLink, FileText, Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
@@ -14,13 +17,10 @@ export default function HomePage() {
       <section id="top" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 md:grid-cols-3">
           <motion.div {...fadeIn} className="order-2 md:order-1 md:col-span-2">
-            <div className="inline-flex items-center gap-2 rounded-full border bg-muted px-3 py-1 text-xs text-muted-foreground">
-              <span className="inline-flex h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-              Available for opportunities
-            </div>
             <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">{SITE.name}</h1>
             <p className="mt-3 text-lg text-muted-foreground">{SITE.role}</p>
-            <p className="mt-4 max-w-2xl text-base text-muted-foreground">{SITE.description}</p>
+            <p className="mt-4 max-w-2xl text-base">{SITE.intro}</p>
+            <p className="mt-3 max-w-2xl text-base text-muted-foreground">{SITE.next}</p>
             <div className="mt-6 flex flex-wrap items-center gap-2">
               {SITE.social.map((s) => (
                 <Button key={s.label} asChild variant="outline" size="sm" className="rounded-full">
@@ -55,6 +55,8 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section>
+
+      <Results />
 
       {/* Featured Projects */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -104,6 +106,9 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <Patents />
+      <About />
     </div>
   );
 }
