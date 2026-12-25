@@ -1,8 +1,13 @@
 export const SITE = {
   name: "Weon Yuan",
-  role: "Senior Software Engineer — formerly with IBM",
+  role: "Senior Software Engineer",
   description:
-    "Software engineer with 8+ years leading secure, on‑time delivery on IBM Z — building fast, accessible web apps and scalable developer tooling.",
+    "Senior software engineer in Kirkland, WA. Eight years at IBM on mainframe provisioning, a deep learning compiler and security, two US patents, and now Breakdown, a personal finance app.",
+  intro:
+    "I spent eight years at IBM building mainframe software: provisioning for z/OS, a deep learning compiler, and a security threat model for its 1,100-person Systems Z group. Now I'm building Breakdown, a personal finance app.",
+  // DRAFT: a guess at direction, not taken from the resume. Weon to confirm.
+  next:
+    "Next, I'm looking for a senior engineering role on systems, security or developer tools. I'm also glad to talk with anyone interested in backing or building on Breakdown.",
   location: "Kirkland, WA, USA",
   email: "weon.yuan@gmail.com",
   phone: "+1 (808) 258-6386",
@@ -22,6 +27,8 @@ export type Project = {
   tags: string[];
   links?: { label: string; href: string }[];
   image?: string;
+  /** Slug of the project's page in case-studies.ts, if it has one. */
+  caseStudy?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -31,6 +38,7 @@ export const PROJECTS: Project[] = [
       "Responsive personal finance web app with real-time persistence and secure auth (TypeScript, React, Next.js, Firebase).",
     tags: ["TypeScript", "React", "Next.js", "Firebase", "Auth", "PWA"],
     links: [{ label: "Live", href: "https://breakdown-eight.vercel.app/" }],
+    caseStudy: "breakdown",
   },
   {
     title: "IBM Z Deep Learning Compiler",
@@ -53,8 +61,90 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export type Result = { change: string; detail: string };
+
+export const RESULTS: Result[] = [
+  {
+    change: "About 1 week to 5 minutes",
+    detail:
+      "Replaced manual steps in Cloud Provisioning for z/OS with Python scripts and Jenkins pipelines.",
+  },
+  {
+    change: "8 weeks to 1 week",
+    detail:
+      "Led a baseline STRIDE threat model for the 1,100-person Systems Z organization, working with more than 20 teams to standardize how they assess security.",
+  },
+  {
+    change: "6 Fortune 500 companies",
+    detail:
+      "Adopted Cloud Provisioning for z/OS, where I led delivery and worked on the backend, frontend and security.",
+  },
+  {
+    change: "98% on time",
+    detail: "Key deliverables over three years, leading a team of 12 engineers.",
+  },
+];
+
+export type Patent = {
+  title: string;
+  number: string;
+  granted: string;
+  summary: string;
+  href: string;
+};
+
+// Titles, numbers and dates checked against the public patent records.
+export const PATENTS: Patent[] = [
+  {
+    title: "Automated intelligent file conversion and execution",
+    number: "US 11,645,239 B2",
+    granted: "May 2023",
+    summary:
+      "Converts a workflow written for one tool into the format of another, checks the result against that format's schema, and sends it to a server to run.",
+    href: "https://patents.google.com/patent/US11645239B2/en",
+  },
+  {
+    title: "Dynamic routing system",
+    number: "US 11,181,387 B2",
+    granted: "November 2021",
+    summary:
+      "Plans a route through a mix of fixed and flexible stops, then reorders it as the traveler moves so they still arrive on time.",
+    href: "https://patents.google.com/patent/US11181387B2/en",
+  },
+];
+
+export const EDUCATION = {
+  school: "Marist College",
+  location: "Poughkeepsie, NY",
+  degree: "BS in Computer Science",
+  minors: "Minors in Psychology and Global Studies",
+  period: "Aug 2012 — May 2016",
+} as const;
+
+export const ABOUT = {
+  story: [
+    "I studied computer science at Marist College in Poughkeepsie, New York, with minors in psychology and global studies, and joined IBM in the same city in June 2016.",
+    "My first six years went into Cloud Provisioning for z/OS, from the Java backend and JavaScript frontend to its security. In 2022 I moved to the IBM Z Deep Learning Compiler, which turns open-source AI models into libraries optimized for the mainframe. I led its backend development in C++ and Java.",
+    "I left IBM in October 2024 and started Breakdown the next month. It lets people log expenses and follow their monthly spending from a phone or a computer.",
+  ],
+  // DRAFT: the asks below are a guess at direction. Weon to confirm.
+  audiences: [
+    {
+      title: "If you're hiring",
+      body: "I've led a team of 12 engineers and built software in Java, C++, JavaScript, TypeScript and Python. My resume has the full history.",
+      link: { label: "View resume", href: "/resume.pdf" },
+    },
+    {
+      title: "If you invest or build",
+      body: "Breakdown is the product I'm working on now. I'd like to hear from people who know personal finance products or want to help this one grow.",
+      link: { label: "Open Breakdown", href: "https://breakdown-eight.vercel.app/" },
+    },
+  ],
+};
+
 export const NAV = [
   { href: "/projects", label: "Projects" },
   { href: "/experience", label: "Experience" },
   { href: "/contact", label: "Contact" },
+  { href: "/#about", label: "About" },
 ] as const;

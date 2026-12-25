@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EDUCATION } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -51,6 +52,18 @@ export default function ExperiencePage() {
           </article>
         ))}
       </div>
+
+      <h2 className="mt-12 text-2xl font-semibold">Education</h2>
+      <article className="mt-6 rounded-2xl border p-6">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 className="text-lg font-semibold">{EDUCATION.school}</h3>
+            <p className="text-sm text-muted-foreground">{EDUCATION.degree}</p>
+            <p className="text-sm text-muted-foreground">{EDUCATION.minors}</p>
+          </div>
+          <div className="text-xs text-muted-foreground">{EDUCATION.period}</div>
+        </div>
+      </article>
     </section>
   );
 }
