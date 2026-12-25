@@ -36,7 +36,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary:
       "A private spending log for phone and desktop: enter each purchase yourself and see what is left in your monthly budget.",
     role: "Creator: design and development",
-    period: "Nov 2024 to present",
+    period: "Started Nov 2024",
     stack: ["TypeScript", "React", "Next.js", "Firebase"],
     links: [{ label: "Open Breakdown", href: "https://breakdown-eight.vercel.app/" }],
     visuals: [

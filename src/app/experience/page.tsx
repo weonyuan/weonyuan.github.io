@@ -5,17 +5,26 @@ import { EDUCATION } from "@/data/site";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Weon Yuan's engineering experience: eight years at IBM on compilers, cloud provisioning and security for IBM Z, and now building Breakdown.",
+    "Weon Yuan's engineering experience: PitchBook Origin, and before that eight years at IBM on compilers, cloud provisioning and security for IBM Z.",
 };
 
 export default function ExperiencePage() {
   const roles = [
     {
+      company: "PitchBook",
+      role: "PitchBook Origin",
+      period: "Present",
+      bullets: [
+        "Work on Origin, a deal-sourcing product for early-stage venture investors that launched in November 2026 and covers about 25 million companies.",
+        "Responsible for autocomplete suggestions in Origin's search.",
+      ],
+    },
+    {
       company: "Independent",
       role: "Creator of Breakdown, a personal finance app",
-      period: "Nov 2024 – now",
+      period: "Started Nov 2024",
       bullets: [
-        "Designed and developed a responsive PWA (TypeScript, React, Next.js, Firebase) with real‑time sync and secure authentication.",
+        "Used AI to design and build a responsive PWA in a few weeks (TypeScript, React, Next.js, Firebase) with real‑time sync and secure authentication.",
         "Built dashboards for expense logging and monthly trend insights across mobile and desktop.",
       ],
     },
@@ -37,7 +46,7 @@ export default function ExperiencePage() {
   return (
     <>
       <PageHeader title="Experience">
-        Eight years at IBM, up to leading a team of 12, and now a product of my own.
+        PitchBook Origin today. Before that, eight years at IBM, up to leading a team of 12.
       </PageHeader>
       <section className="wrap">
         <ul className="border-b">

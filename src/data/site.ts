@@ -2,13 +2,13 @@ export const SITE = {
   name: "Weon Yuan",
   role: "Senior Software Engineer",
   description:
-    "Senior software engineer in Kirkland, WA. Eight years at IBM on mainframe provisioning, a deep learning compiler and security, two US patents, and now Breakdown, a personal finance app.",
+    "Senior software engineer in Kirkland, WA, working on PitchBook Origin. Previously eight years at IBM on mainframe provisioning, a deep learning compiler and security. Two US patents.",
   headline: "I make slow engineering work fast.",
   intro:
-    "I spent eight years at IBM building mainframe software: provisioning for z/OS, a deep learning compiler, and a security threat model for its 1,100-person Systems Z group. Now I'm building Breakdown, a personal finance app.",
-  // DRAFT: a guess at direction, not taken from the resume. Weon to confirm.
+    "I work on PitchBook Origin, a new product that helps early-stage investors find startups before they raise. Before that I spent eight years at IBM on mainframe software: provisioning for z/OS, a deep learning compiler, and security threat modeling.",
+  // DRAFT: neutral wording, because Weon is employed. Weon to confirm.
   next:
-    "Next, I'm looking for a senior engineering role on systems, security or developer tools. I'm also glad to talk with anyone interested in backing or building on Breakdown.",
+    "Email me if you'd like to talk about search, developer tools or getting a first version of a product built.",
   location: "Kirkland, WA, USA",
   email: "weon.yuan@gmail.com",
   phone: "+1 (808) 258-6386",
@@ -41,7 +41,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     title: "Breakdown",
-    period: "Nov 2024 – now",
+    period: "Started Nov 2024",
     summary:
       "A private spending log for phone and desktop. You enter each purchase yourself and see what is left in your monthly budget.",
     tags: ["TypeScript", "React", "Next.js", "Firebase", "Auth", "PWA"],
@@ -142,18 +142,18 @@ export const ABOUT = {
   story: [
     "I studied computer science at Marist College in Poughkeepsie, New York, with minors in psychology and global studies, and joined IBM in the same city in June 2016.",
     "My first six years went into Cloud Provisioning for z/OS, from the Java backend and JavaScript frontend to its security. In 2022 I moved to the IBM Z Deep Learning Compiler, which turns open-source AI models into libraries optimized for the mainframe. I led its backend development in C++ and Java.",
-    "I left IBM in October 2024 and started Breakdown the next month. It lets people log expenses and follow their monthly spending from a phone or a computer.",
+    "I left IBM in October 2024 and built Breakdown, a personal finance app for logging and budgeting expenses. Using AI, I had the app, its storage and its backend built in a few weeks.",
+    "Now I work at PitchBook on Origin, which launched in November 2026. It covers about 25 million companies, including many that haven't raised money yet. I'm responsible for the suggestions that appear as you type a search.",
   ],
-  // DRAFT: the asks below are a guess at direction. Weon to confirm.
   audiences: [
     {
-      title: "If you're hiring",
-      body: "I've led a team of 12 engineers and built software in Java, C++, JavaScript, TypeScript and Python. My resume has the full history.",
-      link: { label: "View resume", href: "/resume.pdf" },
+      title: "For engineering teams",
+      body: "I've led a team of 12 engineers and built software in Java, C++, JavaScript, TypeScript and Python.",
+      link: { label: "See experience", href: "/experience" },
     },
     {
-      title: "If you invest or build",
-      body: "Breakdown is the product I'm working on now. I'd like to hear from people who know personal finance products or want to help this one grow.",
+      title: "For founders and investors",
+      body: "Breakdown is my own product, and I took it from an idea to a working app in a few weeks.",
       link: { label: "Open Breakdown", href: "https://breakdown-eight.vercel.app/" },
     },
   ],
