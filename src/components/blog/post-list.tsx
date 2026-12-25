@@ -1,7 +1,6 @@
 import { Entry } from "@/components/entry";
-import { formatDate } from "@/lib/format-date";
-
-export type PostSummary = { slug: string; title: string; date: string; summary: string };
+import type { PostSummary } from "@/lib/blog";
+import { formatDate } from "./format-date";
 
 export function PostList({ posts }: { posts: PostSummary[] }) {
   return (

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
-import { SITE } from "@/data/site";
+import { NAV, SITE } from "@/data/site";
+import { getPosts } from "@/lib/blog";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 
@@ -56,6 +57,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     address: { "@type": "PostalAddress", addressLocality: "Kirkland", addressRegion: "WA", addressCountry: "USA" },
   };
 
+  // The Blog link appears by itself, before About, with the first published post.
+  const nav =
+    getPosts().length > 0
+      ? [...NAV.slice(0, -1), { href: "/blog", label: "Blog" }, ...NAV.slice(-1)]
+      : NAV;
+
   return (
     <html lang="en" className={schibsted.variable} suppressHydrationWarning>
       <head>
@@ -68,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteHeader nav={nav} />
         <main id="main" className="flex-1">
           {children}
         </main>

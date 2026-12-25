@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Moon, Sun } from "lucide-react";
 import { Mark } from "@/components/mark";
-import { NAV, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
 
 function toggleTheme() {
   const dark = document.documentElement.classList.toggle("dark");
@@ -14,7 +14,9 @@ function toggleTheme() {
   }
 }
 
-export function SiteHeader() {
+type NavItem = { href: string; label: string };
+
+export function SiteHeader({ nav }: { nav: readonly NavItem[] }) {
   const pathname = usePathname();
 
   return (
@@ -26,7 +28,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="order-3 -mx-1 w-[calc(100%+0.5rem)] sm:order-none sm:mx-0 sm:ml-auto sm:w-auto">
           <ul className="flex justify-between max-sm:text-base sm:gap-2">
-            {NAV.map((n) => {
+            {nav.map((n) => {
               const current = pathname.startsWith(n.href);
               return (
                 <li key={n.href}>

@@ -241,6 +241,23 @@
       height: auto;
       border: 1px solid var(--border);
     }
+    .contains-task-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .task-list-item input {
+      margin-right: 0.5em;
+      accent-color: var(--primary);
+    }
+    sup {
+      line-height: 0;
+    }
+    .footnotes {
+      margin-top: 3em;
+      border-top: 1px solid var(--border);
+      padding-top: 1.25em;
+      font-size: 1rem;
+    }
     figcaption {
       @apply meta;
       margin-top: 0.6em;

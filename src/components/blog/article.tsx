@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Article as ReadingPage } from "@/components/article";
 import { SITE } from "@/data/site";
-import { formatDate } from "@/lib/format-date";
+import { formatDate } from "./format-date";
 
 export function Article({
   title,

@@ -39,6 +39,7 @@ export default function HomePage() {
             width={1000}
             height={1065}
             priority
+            sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 17rem, 100vw"
             className="aspect-square w-full object-cover md:aspect-[4/5]"
           />
           <figcaption className="meta mt-3">{SITE.location}</figcaption>
