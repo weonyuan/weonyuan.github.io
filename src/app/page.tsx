@@ -11,9 +11,9 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section id="top" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section id="top" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-14 lg:px-8">
         <div className="grid items-center gap-8 md:grid-cols-3">
-          <motion.div {...fadeIn} className="order-2 md:order-1 md:col-span-2">
+          <motion.div {...fadeIn} className="md:col-span-2">
             <div className="inline-flex items-center gap-2 rounded-full border bg-muted px-3 py-1 text-xs text-muted-foreground">
               <span className="inline-flex h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
               Available for opportunities
@@ -41,7 +41,7 @@ export default function HomePage() {
               <Button asChild variant="outline" size="lg" className="rounded-2xl"><a href={SITE.resumeUrl} target="_blank" rel="noreferrer"><FileText className="mr-2 h-5 w-5" /> View resume</a></Button>
             </div>
           </motion.div>
-          <motion.div {...fadeIn} transition={{ duration: 0.6, delay: 0.1 }} className="order-1 md:order-2">
+          <motion.div {...fadeIn} transition={{ duration: 0.6, delay: 0.1 }}>
             <div className="aspect-square w-full rounded-2xl bg-muted/40" aria-label="Profile visual placeholder">
               <Image
                 src="/portrait.jpg"
