@@ -121,7 +121,7 @@ export const ABOUT = {
     "I studied computer science at Marist College in Poughkeepsie, New York, with minors in psychology and global studies, and joined IBM in the same city in June 2016.",
     "My first six years went into Cloud Provisioning for z/OS, from the Java backend and JavaScript frontend to its security. In 2022 I moved to the IBM Z Deep Learning Compiler, which turns open-source AI models into libraries optimized for the mainframe. I led its backend development in C++ and Java.",
     "I left IBM in October 2024 and built Breakdown, a personal finance app for logging and budgeting expenses. Using AI, I had the app, its storage and its backend built in a few weeks.",
-    "In March 2026 I joined PitchBook in Seattle to work on Origin, the company's first product built in-house since 2019. It launched in November 2026 and covers about 25 million companies, including many that haven't raised money yet. I'm responsible for the suggestions that appear as you type a search.",
+    "In March 2026 I joined PitchBook in Seattle to work on Origin. It launched in November 2026 and covers about 25 million companies, including many that haven't raised money yet. I'm responsible for the suggestions that appear as you type a search.",
   ],
   audiences: [
     {
