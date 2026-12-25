@@ -55,17 +55,19 @@ export const CASE_STUDIES: CaseStudy[] = [
         body: [
           "Breakdown answers one question: what is left in this month's budget? You enter purchases yourself, into a log that is private to you.",
         ],
-        gaps: ["Why you started it: what were you using before, and what did it get wrong? Why manual entry instead of linking a bank?"],
+        gaps: ["What were you using before, and what did it get wrong? Why manual entry instead of linking a bank?"],
       },
       {
         heading: "My role",
-        body: ["I created Breakdown, and designed and developed the app."],
-        gaps: ["Did you work alone, or did anyone help with design, code or testing?"],
+        body: [
+          "I started Breakdown after leaving IBM, and designed and developed it, using AI to build the application, the persistence layer and the backend quickly.",
+        ],
+        gaps: ["Did you work alone, and which parts did you decide or check yourself rather than leave to AI?"],
       },
       {
         heading: "What I built",
         points: [
-          "Expense logging, with dashboards that track spending month by month.",
+          "Expense logging and budgeting, with dashboards that track spending month by month.",
           "Google sign-in, with data saved in real time through Firebase.",
           "An optional offline copy of the log for trusted devices. The sign-in page advises against it on shared ones.",
           "One responsive progressive web app that works across mobile and desktop.",
@@ -74,7 +76,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         heading: "The result",
-        body: ["Breakdown is live on the web, and I have been working on it since November 2024."],
+        body: ["The application, its persistence layer and its backend came together in a few weeks. Breakdown is live on the web."],
         gaps: ["Real numbers you are happy to publish, such as users or expenses logged, or what changed for you by using it."],
       },
     ],
