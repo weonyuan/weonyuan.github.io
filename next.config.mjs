@@ -4,7 +4,12 @@ const staticExport = process.env.STATIC_EXPORT === "true";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = staticExport
-  ? { output: "export", images: { unoptimized: true } }
+  ? {
+      output: "export",
+      // Write /blog as blog/index.html, since the blog folder also holds the posts.
+      trailingSlash: true,
+      images: { unoptimized: true },
+    }
   : {};
 
 export default nextConfig;
