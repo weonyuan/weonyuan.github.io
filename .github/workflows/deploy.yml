@@ -22,7 +22,6 @@ jobs:
         with:
           node-version: '20'
       - run: npm ci
-      # build (prebuild hook will generate sitemap/robots)
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

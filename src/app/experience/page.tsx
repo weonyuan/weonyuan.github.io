@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Experience",
+  description:
+    "Weon Yuan's engineering experience: eight years at IBM on compilers, cloud provisioning and security for IBM Z, and now building Breakdown.",
+};
+
 export default function ExperiencePage() {
   const roles = [
     {
