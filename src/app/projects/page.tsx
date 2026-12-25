@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { PROJECTS } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Selected projects by Weon Yuan: the Breakdown personal finance app, the IBM Z Deep Learning Compiler, and IBM Cloud Provisioning for z/OS.",
+};
 
 export default function ProjectsPage() {
   return (

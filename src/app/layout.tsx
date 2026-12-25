@@ -12,22 +12,20 @@ export const metadata: Metadata = {
     template: `%s — ${SITE.name}`,
   },
   description: SITE.description,
-  alternates: { canonical: SITE.url },
+  // "./" resolves to the current page, so each page gets its own address.
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
-    url: SITE.url,
-    title: `${SITE.name} — ${SITE.role}`,
-    description: SITE.description,
+    // No title or description here: Next.js fills them in from each page's own.
+    url: "./",
     siteName: SITE.name,
     locale: "en_US",
     images: [
-      { url: "/og.jpg", width: 1200, height: 630, alt: `${SITE.name} – Open Graph` },
+      { url: "/og.jpg", width: 1200, height: 630, alt: `${SITE.name}, ${SITE.role}` },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — ${SITE.role}`,
-    description: SITE.description,
   },
   robots: { index: true, follow: true },
 };
