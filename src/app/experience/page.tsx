@@ -15,7 +15,7 @@ export default function ExperiencePage() {
       role: "Senior Software Engineer, full stack, Seattle",
       period: "Mar 2026 – now",
       bullets: [
-        "Work on Origin, a deal-sourcing product for early-stage venture investors and PitchBook's first product built in-house since 2019. It launched in November 2026 and covers about 25 million companies.",
+        "Work on Origin, a deal-sourcing product for early-stage venture investors that launched in November 2026 and covers about 25 million companies.",
         "Responsible for autocomplete suggestions in Origin's search.",
       ],
     },
