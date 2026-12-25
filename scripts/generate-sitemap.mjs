@@ -26,8 +26,8 @@ function url(loc, lastmod) {
 }
 
 function generate() {
-  const pages = ["/", "/projects", "/experience", "/notes", "/contact"].map(
-    (p) => SITE_URL + p
+  const pages = ["/", "/projects", "/projects/breakdown", "/experience", "/notes", "/contact"].map(
+    (p) => SITE_URL + (p.endsWith("/") ? p : `${p}/`)
   );
 
   const notes = readNotes().map((n) => ({

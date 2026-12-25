@@ -20,6 +20,8 @@ export type Project = {
   tags: string[];
   links?: { label: string; href: string }[];
   image?: string;
+  /** Slug of the project's page in case-studies.ts, if it has one. */
+  caseStudy?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -29,6 +31,7 @@ export const PROJECTS: Project[] = [
       "Responsive personal finance web app with real-time persistence and secure auth (TypeScript, React, Next.js, Firebase).",
     tags: ["TypeScript", "React", "Next.js", "Firebase", "Auth", "PWA"],
     links: [{ label: "Live", href: "https://breakdown-eight.vercel.app/" }],
+    caseStudy: "breakdown",
   },
   {
     title: "IBM Z Deep Learning Compiler",
