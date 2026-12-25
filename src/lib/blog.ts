@@ -38,10 +38,10 @@ function readText(data: Record<string, unknown>, key: string, file: string): str
   return value.trim();
 }
 
-function readDate(value: unknown, file: string): string {
-  // YAML turns an unquoted 2026-01-31 into a Date and leaves a quoted one as text.
-  const text = value instanceof Date && !isNaN(+value) ? value.toISOString().slice(0, 10) : value;
-  if (typeof text === "string" && /^\d{4}-\d{2}-\d{2}$/.test(text)) {
+// Reads the date as written, because YAML quietly turns 2026-02-30 into March 2.
+function readDate(frontmatter: string, file: string): string {
+  const text = /^date:\s*["']?(\d{4}-\d{2}-\d{2})["']?\s*(?:#.*)?$/m.exec(frontmatter)?.[1];
+  if (text) {
     const parsed = new Date(`${text}T00:00:00Z`);
     if (!isNaN(+parsed) && parsed.toISOString().startsWith(text)) return text;
   }
@@ -53,7 +53,9 @@ function readPost(file: string): Post {
   if (!match) {
     fail(file, "name the file with lowercase letters, numbers and hyphens, like my-first-post.md.");
   }
-  const { data, content } = matter(fs.readFileSync(path.join(POSTS_DIR, file), "utf8"));
+  const source = fs.readFileSync(path.join(POSTS_DIR, file), "utf8");
+  // Passing options skips gray-matter's cache, which drops the raw `matter` text.
+  const { data, content, matter: frontmatter } = matter(source, {});
   if (data.draft !== undefined && typeof data.draft !== "boolean") {
     fail(file, `"draft" must be true or false, without quotes.`);
   }
@@ -61,7 +63,7 @@ function readPost(file: string): Post {
     slug: match[1],
     format: match[2] as Post["format"],
     title: readText(data, "title", file),
-    date: readDate(data.date, file),
+    date: readDate(frontmatter, file),
     summary: readText(data, "summary", file),
     draft: data.draft === true,
     body: content,
