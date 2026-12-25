@@ -23,6 +23,8 @@ jobs:
           node-version: '20'
       - run: npm ci
       - run: npm run build
+        env:
+          STATIC_EXPORT: 'true'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out

@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Weon Yuan's personal site
 
-## Getting Started
-
-First, run the development server:
+Built with [Next.js](https://nextjs.org), TypeScript and Tailwind CSS.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Writing a blog post
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Each post is one file in `content/blog`. The file name becomes the address, so
+`my-post.md` is served at `/blog/my-post`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**In the browser:** [start a new post](https://github.com/weonyuan/weonyuan.github.io/new/main/content/blog?filename=my-post.md&value=---%0Atitle%3A%20%22%22%0Adate%3A%202026-01-31%0Asummary%3A%20%22%22%0A---%0A%0A),
+change the file name, fill in the top lines, write, and commit to `main`.
 
-## Learn More
+**On your computer:** run `npm run new-post "My post"`, which creates a draft.
+Delete its `draft: true` line and push when it is ready.
 
-To learn more about Next.js, take a look at the following resources:
+```md
+---
+title: "My post"
+date: 2026-01-31
+summary: "One sentence for the blog list and link previews."
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Write in Markdown. Tables, task lists and footnotes work too.
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Drafts appear while running locally and on preview deployments, never on the live site.
+- Put images in `public/blog` and use them as `![What it shows](/blog/picture.jpg)`.
+- For something interactive, name the file `.mdx`, add a React component to
+  `src/components/blog/mdx-components.tsx`, and use it in the post by name.
+- If a post has a mistake in its top lines, the build stops and names the file and
+  the fix. The live site stays as it was.
 
-## Deploy on Vercel
+## Hosting
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The site is a standard Next.js app, so it can use server features such as API
+routes. On Vercel it needs no settings. It also runs anywhere Node.js does, with
+`npm run build` and `npm start`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GitHub Pages can only serve files. Its workflow sets `STATIC_EXPORT=true`, which
+builds plain HTML and rules out server features.

@@ -7,8 +7,13 @@ export const SITE = {
   email: "weon.yuan@gmail.com",
   phone: "+1 (808) 258-6386",
   // The site's public address. Canonical links, link previews, sitemap.xml and
-  // robots.txt all use it, so this is the only line to change if the site moves.
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://weonyuan.github.io",
+  // robots.txt all use it. Vercel supplies its own address, or the custom domain
+  // once there is one. NEXT_PUBLIC_SITE_URL overrides both.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://weonyuan.github.io"),
   resumeUrl: "/resume.pdf",
   social: [
     { label: "GitHub", href: "https://github.com/weonyuan" },

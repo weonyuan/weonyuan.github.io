@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { SITE } from "@/data/site";
+import { NAV, SITE } from "@/data/site";
+import { getPosts } from "@/lib/blog";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 import BackgroundFlock from "@/components/background-flock";
@@ -47,6 +48,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     address: { "@type": "PostalAddress", addressLocality: "Kirkland", addressRegion: "WA", addressCountry: "USA" },
   };
 
+  // The Blog link appears by itself with the first published post.
+  const nav = getPosts().length > 0 ? [...NAV, { href: "/blog", label: "Blog" }] : NAV;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary">
@@ -69,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           leaderAmplitude={0.32}
           leaderWaves={1.4}
         />
-        <SiteHeader />
+        <SiteHeader nav={nav} />
         <main>{children}</main>
         <Footer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
-import { NAV, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
 import { Button } from "@/components/ui/button";
 import { FileText, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-export function SiteHeader() {
+type NavItem = { href: string; label: string };
+
+export function SiteHeader({ nav }: { nav: readonly NavItem[] }) {
   const [dark, setDark] = useState(true);
   useEffect(() => {
     const root = window.document.documentElement;
@@ -27,7 +29,7 @@ export function SiteHeader() {
           <span className="text-sm sm:text-base">{SITE.name}</span>
         </Link>
         <div className="hidden items-center gap-2 md:flex">
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <Link key={n.href} href={n.href} className="rounded-xl px-3 py-2 text-sm font-medium hover:bg-muted">
               {n.label}
             </Link>
