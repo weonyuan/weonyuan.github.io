@@ -1,39 +1,34 @@
+import Link from "next/link";
 import { ABOUT, EDUCATION } from "@/data/site";
 
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-12 sm:px-6 lg:px-8">
-      <h2 className="text-2xl font-semibold sm:text-3xl">About</h2>
-      <div className="mt-6 grid gap-10 md:grid-cols-3 md:gap-8">
-        <div className="max-w-2xl space-y-4 text-base md:order-2 md:col-span-2">
+    <section id="about" className="wrap mt-20 sm:mt-28">
+      <h2 className="title-2">About</h2>
+      <div className="mt-5 grid gap-x-8 gap-y-10 border-t pt-7 lg:grid-cols-[28rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+        <div className="space-y-4 text-lg lg:col-start-2 lg:row-span-2">
           {ABOUT.story.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <div className="grid gap-6 pt-4 sm:grid-cols-2">
-            {ABOUT.audiences.map((a) => (
-              <div key={a.title}>
-                <h3 className="font-semibold">{a.title}</h3>
-                <p className="mt-1 text-muted-foreground">{a.body}</p>
-                <a
-                  href={a.link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-2 inline-block underline underline-offset-4"
-                >
-                  {a.link.label}
-                </a>
-              </div>
-            ))}
-          </div>
         </div>
-        <div className="md:order-1">
-          <h3 className="font-semibold">Education</h3>
-          <p className="mt-1">{EDUCATION.degree}</p>
-          <p className="text-sm text-muted-foreground">{EDUCATION.minors}</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {EDUCATION.school}, {EDUCATION.location}
-          </p>
-          <p className="text-sm text-muted-foreground">{EDUCATION.period}</p>
+        <div className="grid gap-7 sm:max-lg:grid-cols-3 lg:max-w-[24rem] lg:content-start lg:col-start-1 lg:row-start-1">
+          {ABOUT.audiences.map((a) => (
+            <div key={a.title}>
+              <h3 className="title-3">{a.title}</h3>
+              <p className="mt-1">{a.body}</p>
+              <p className="mt-2">
+                <Link href={a.link.href} className="link text-primary">
+                  {a.link.label}
+                </Link>
+              </p>
+            </div>
+          ))}
+          <div>
+            <h3 className="title-3">{EDUCATION.school}</h3>
+            <p className="mt-1">{EDUCATION.degree}</p>
+            <p className="meta">{EDUCATION.minors}</p>
+            <p className="meta">{EDUCATION.period}</p>
+          </div>
         </div>
       </div>
     </section>

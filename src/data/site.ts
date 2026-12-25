@@ -3,6 +3,7 @@ export const SITE = {
   role: "Senior Software Engineer",
   description:
     "Senior software engineer in Kirkland, WA. Eight years at IBM on mainframe provisioning, a deep learning compiler and security, two US patents, and now Breakdown, a personal finance app.",
+  headline: "I make slow engineering work fast.",
   intro:
     "I spent eight years at IBM building mainframe software: provisioning for z/OS, a deep learning compiler, and a security threat model for its 1,100-person Systems Z group. Now I'm building Breakdown, a personal finance app.",
   // DRAFT: a guess at direction, not taken from the resume. Weon to confirm.
@@ -23,6 +24,7 @@ export const SITE = {
 
 export type Project = {
   title: string;
+  period: string;
   summary: string;
   tags: string[];
   links?: { label: string; href: string }[];
@@ -34,23 +36,26 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     title: "Breakdown",
+    period: "Nov 2024 – now",
     summary:
-      "Responsive personal finance web app with real-time persistence and secure auth (TypeScript, React, Next.js, Firebase).",
+      "A private spending log for phone and desktop. You enter each purchase yourself and see what is left in your monthly budget.",
     tags: ["TypeScript", "React", "Next.js", "Firebase", "Auth", "PWA"],
     links: [{ label: "Live", href: "https://breakdown-eight.vercel.app/" }],
     caseStudy: "breakdown",
   },
   {
     title: "IBM Z Deep Learning Compiler",
+    period: "2022 – 2024",
     summary:
-      "Backend development (C++/Java) compiling ONNX models into optimized IBM Z libraries; built tooling to centralize runtime metrics and cut troubleshooting time by 23%.",
+      "Turns open-source AI models into libraries optimized for the mainframe. I led backend development and built tooling that cut troubleshooting time by 23%.",
     tags: ["C++", "Java", "ONNX", "Compiler", "IBM Z", "Performance"],
     links: [{ label: "Repo", href: "https://github.com/IBM/zDLC" }],
   },
   {
     title: "IBM Cloud Provisioning for z/OS",
+    period: "2016 – 2022",
     summary:
-      "Led product delivery and full-stack dev (Java/JavaScript) for a scalable enterprise app adopted by six Fortune 500s; automated legacy ops with Python + Jenkins CI/CD (week → 5 minutes).",
+      "An enterprise product adopted by six Fortune 500 companies. I led delivery and worked on the backend, frontend and security.",
     tags: ["Java", "JavaScript", "z/OS", "CI/CD", "Jenkins", "Python"],
     links: [
       {
@@ -61,18 +66,25 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export type Result = { change: string; detail: string };
+export type Result = {
+  change: string;
+  detail: string;
+  /** Set for results that are a time saved, which are drawn as bars. `remaining` is after ÷ before. */
+  bars?: { before: string; after: string; remaining: number };
+};
 
 export const RESULTS: Result[] = [
   {
     change: "About 1 week to 5 minutes",
     detail:
       "Replaced manual steps in Cloud Provisioning for z/OS with Python scripts and Jenkins pipelines.",
+    bars: { before: "1 week", after: "5 minutes", remaining: 5 / (7 * 24 * 60) },
   },
   {
     change: "8 weeks to 1 week",
     detail:
       "Led a baseline STRIDE threat model for the 1,100-person Systems Z organization, working with more than 20 teams to standardize how they assess security.",
+    bars: { before: "8 weeks", after: "1 week", remaining: 1 / 8 },
   },
   {
     change: "6 Fortune 500 companies",
@@ -106,7 +118,7 @@ export const PATENTS: Patent[] = [
   {
     title: "Dynamic routing system",
     number: "US 11,181,387 B2",
-    granted: "November 2021",
+    granted: "Nov 2021",
     summary:
       "Plans a route through a mix of fixed and flexible stops, then reorders it as the traveler moves so they still arrive on time.",
     href: "https://patents.google.com/patent/US11181387B2/en",
@@ -118,7 +130,7 @@ export const EDUCATION = {
   location: "Poughkeepsie, NY",
   degree: "BS in Computer Science",
   minors: "Minors in Psychology and Global Studies",
-  period: "Aug 2012 — May 2016",
+  period: "2012 – 2016",
 } as const;
 
 export const ABOUT = {
@@ -145,6 +157,5 @@ export const ABOUT = {
 export const NAV = [
   { href: "/projects", label: "Projects" },
   { href: "/experience", label: "Experience" },
-  { href: "/contact", label: "Contact" },
   { href: "/#about", label: "About" },
 ] as const;

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ProjectCard } from "@/components/project-card";
+import { PageHeader } from "@/components/entry";
+import { ProjectEntry } from "@/components/project-entry";
 import { PROJECTS } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -10,14 +11,17 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-semibold">Projects</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Selected projects and case studies.</p>
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((p) => (
-          <ProjectCard key={p.title} project={p} />
-        ))}
-      </div>
-    </section>
+    <>
+      <PageHeader title="Projects">
+        A finance app of my own, and two products I helped lead at IBM.
+      </PageHeader>
+      <section className="wrap">
+        <ul className="border-b">
+          {PROJECTS.map((p) => (
+            <ProjectEntry key={p.title} project={p} as="h2" />
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }

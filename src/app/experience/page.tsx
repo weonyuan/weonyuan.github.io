@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Entry, EntrySection, PageHeader } from "@/components/entry";
 import { EDUCATION } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -11,8 +12,8 @@ export default function ExperiencePage() {
   const roles = [
     {
       company: "Independent",
-      role: "Creator — Breakdown (Personal Finance App)",
-      period: "Nov 2024 — Present",
+      role: "Creator of Breakdown, a personal finance app",
+      period: "Nov 2024 – now",
       bullets: [
         "Designed and developed a responsive PWA (TypeScript, React, Next.js, Firebase) with real‑time sync and secure authentication.",
         "Built dashboards for expense logging and monthly trend insights across mobile and desktop.",
@@ -21,7 +22,7 @@ export default function ExperiencePage() {
     {
       company: "IBM",
       role: "Advisory Software Engineer",
-      period: "Jun 2016 — Oct 2024",
+      period: "Jun 2016 – Oct\u00a02024",
       bullets: [
         "Led a team of 12 engineers through sprint planning and execution, achieving 98% on‑time delivery over 3 years.",
         "Spearheaded a STRIDE‑based baseline threat model for ~1,100‑person Systems Z org; partnered with 20+ teams to standardize protocols and reduce modeling time from 8 weeks to ~1 week.",
@@ -34,36 +35,29 @@ export default function ExperiencePage() {
   ];
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-semibold">Experience</h1>
-      <div className="mt-6 space-y-6">
-        {roles.map((e) => (
-          <article key={e.company + e.role} className="rounded-2xl border p-6">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <h2 className="text-lg font-semibold">{e.company}</h2>
-                <p className="text-sm text-muted-foreground">{e.role}</p>
-              </div>
-              <div className="text-xs text-muted-foreground">{e.period}</div>
-            </div>
-            <ul className="mt-4 list-disc space-y-2 pl-6 text-sm text-muted-foreground">
-              {e.bullets.map((b, i) => (<li key={i}>{b}</li>))}
-            </ul>
-          </article>
-        ))}
-      </div>
-
-      <h2 className="mt-12 text-2xl font-semibold">Education</h2>
-      <article className="mt-6 rounded-2xl border p-6">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <h3 className="text-lg font-semibold">{EDUCATION.school}</h3>
-            <p className="text-sm text-muted-foreground">{EDUCATION.degree}</p>
-            <p className="text-sm text-muted-foreground">{EDUCATION.minors}</p>
-          </div>
-          <div className="text-xs text-muted-foreground">{EDUCATION.period}</div>
-        </div>
-      </article>
-    </section>
+    <>
+      <PageHeader title="Experience">
+        Eight years at IBM, up to leading a team of 12, and now a product of my own.
+      </PageHeader>
+      <section className="wrap">
+        <ul className="border-b">
+          {roles.map((e) => (
+            <Entry key={e.company} when={e.period} title={e.company} subtitle={e.role} as="h2">
+              <ul className="list-disc space-y-3 pl-5 marker:text-muted-foreground max-lg:mt-3">
+                {e.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            </Entry>
+          ))}
+        </ul>
+      </section>
+      <EntrySection title="Education">
+        <Entry when={EDUCATION.period} title={EDUCATION.school} subtitle={EDUCATION.location}>
+          <p>{EDUCATION.degree}</p>
+          <p className="text-muted-foreground">{EDUCATION.minors}</p>
+        </Entry>
+      </EntrySection>
+    </>
   );
 }

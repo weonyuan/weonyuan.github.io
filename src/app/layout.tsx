@@ -1,9 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
-import BackgroundFlock from "@/components/background-flock";
+
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-schibsted",
+});
+
+// Runs before first paint: a saved choice wins, otherwise follow the system.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -31,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#101316" }],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -48,29 +57,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary">
-        <BackgroundFlock
-          count={250}
-          side={16}
-          baseGap={28}
-          gapStep={14}
-          lateralSpread={12}
-          funnelCurve={2.12}   // higher = wider tail
-          slotFollow={0.7}     // stronger pull into the funnel slots
-          warmupFrames={300}   // slower formation
-          neighborRadius={110}
-          separationRadius={22}
-          separateWeight={1.4}
-          maxSpeed={1.3}
-          minSpeed={0.3}
-          leaderWeight={0.9}
-          leaderSpeed={0.7}
-          leaderAmplitude={0.32}
-          leaderWaves={1.4}
-        />
+    <html lang="en" className={schibsted.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="flex min-h-screen flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-background focus:px-4 focus:py-2"
+        >
+          Skip to content
+        </a>
         <SiteHeader />
-        <main>{children}</main>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
         <Footer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
