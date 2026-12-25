@@ -44,7 +44,7 @@ export default function HomePage() {
           <motion.div {...fadeIn} transition={{ duration: 0.6, delay: 0.1 }} className="order-1 md:order-2">
             <div className="aspect-square w-full rounded-2xl bg-muted/40" aria-label="Profile visual placeholder">
               <Image
-                src="/og.jpg"
+                src="/portrait.jpg"
                 alt="Weon Yuan"
                 width={800}
                 height={800}
