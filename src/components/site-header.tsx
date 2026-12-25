@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
-import { NAV, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
 import { Button } from "@/components/ui/button";
 import { FileText, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-export function SiteHeader() {
+type NavItem = { href: string; label: string };
+
+export function SiteHeader({ nav }: { nav: readonly NavItem[] }) {
   const [dark, setDark] = useState(true);
   useEffect(() => {
     const root = window.document.documentElement;
@@ -15,7 +17,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/70 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-4 pt-3 pb-1 sm:px-6 md:py-3 lg:px-8">
         <Link href="/" className="group inline-flex items-center gap-2 font-medium">
           <Image
             src="/logo.svg"
@@ -27,7 +29,7 @@ export function SiteHeader() {
           <span className="text-sm sm:text-base">{SITE.name}</span>
         </Link>
         <div className="hidden items-center gap-2 md:flex">
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <Link key={n.href} href={n.href} className="rounded-xl px-3 py-2 text-sm font-medium hover:bg-muted">
               {n.label}
             </Link>
@@ -50,6 +52,13 @@ export function SiteHeader() {
           <Button variant="ghost" size="icon" onClick={() => setDark((d) => !d)} aria-label="Toggle theme">
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
+        </div>
+        <div className="-mx-3 flex w-[calc(100%+1.5rem)] md:hidden">
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href} className="inline-flex h-11 items-center rounded-xl px-3 text-sm font-medium hover:bg-muted">
+              {n.label}
+            </Link>
+          ))}
         </div>
       </nav>
     </header>

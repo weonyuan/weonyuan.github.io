@@ -6,7 +6,14 @@ export const SITE = {
   location: "Kirkland, WA, USA",
   email: "weon.yuan@gmail.com",
   phone: "+1 (808) 258-6386",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  // The site's public address. Canonical links, link previews, sitemap.xml and
+  // robots.txt all use it. Vercel supplies its own address, or the custom domain
+  // once there is one. NEXT_PUBLIC_SITE_URL overrides both.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://weonyuan.github.io"),
   resumeUrl: "/resume.pdf",
   social: [
     { label: "GitHub", href: "https://github.com/weonyuan" },
@@ -54,4 +61,5 @@ export const PROJECTS: Project[] = [
 export const NAV = [
   { href: "/projects", label: "Projects" },
   { href: "/experience", label: "Experience" },
+  { href: "/contact", label: "Contact" },
 ] as const;

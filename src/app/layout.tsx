@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { SITE } from "@/data/site";
+import { NAV, SITE } from "@/data/site";
+import { getPosts } from "@/lib/blog";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 import BackgroundFlock from "@/components/background-flock";
@@ -12,22 +13,20 @@ export const metadata: Metadata = {
     template: `%s — ${SITE.name}`,
   },
   description: SITE.description,
-  alternates: { canonical: SITE.url },
+  // "./" resolves to the current page, so each page gets its own address.
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
-    url: SITE.url,
-    title: `${SITE.name} — ${SITE.role}`,
-    description: SITE.description,
+    // No title or description here: Next.js fills them in from each page's own.
+    url: "./",
     siteName: SITE.name,
     locale: "en_US",
     images: [
-      { url: "/og.jpg", width: 1200, height: 630, alt: `${SITE.name} – Open Graph` },
+      { url: "/og.jpg", width: 1200, height: 630, alt: `${SITE.name}, ${SITE.role}` },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — ${SITE.role}`,
-    description: SITE.description,
   },
   robots: { index: true, follow: true },
 };
@@ -48,6 +47,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     telephone: SITE.phone,
     address: { "@type": "PostalAddress", addressLocality: "Kirkland", addressRegion: "WA", addressCountry: "USA" },
   };
+
+  // The Blog link appears by itself with the first published post.
+  const nav = getPosts().length > 0 ? [...NAV, { href: "/blog", label: "Blog" }] : NAV;
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -71,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           leaderAmplitude={0.32}
           leaderWaves={1.4}
         />
-        <SiteHeader />
+        <SiteHeader nav={nav} />
         <main>{children}</main>
         <Footer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
