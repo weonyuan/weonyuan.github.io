@@ -3,11 +3,20 @@ import { EDUCATION } from "@/data/site";
 export default function ExperiencePage() {
   const roles = [
     {
+      company: "PitchBook",
+      role: "PitchBook Origin",
+      period: "Present",
+      bullets: [
+        "Work on Origin, a deal-sourcing product for early-stage venture investors that launched in November 2026 and covers about 25 million companies.",
+        "Responsible for autocomplete suggestions in Origin's search.",
+      ],
+    },
+    {
       company: "Independent",
       role: "Creator — Breakdown (Personal Finance App)",
-      period: "Nov 2024 — Present",
+      period: "Started Nov 2024",
       bullets: [
-        "Designed and developed a responsive PWA (TypeScript, React, Next.js, Firebase) with real‑time sync and secure authentication.",
+        "Used AI to design and build a responsive PWA in a few weeks (TypeScript, React, Next.js, Firebase) with real‑time sync and secure authentication.",
         "Built dashboards for expense logging and monthly trend insights across mobile and desktop.",
       ],
     },

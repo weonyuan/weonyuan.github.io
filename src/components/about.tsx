@@ -16,8 +16,7 @@ export function About() {
                 <p className="mt-1 text-muted-foreground">{a.body}</p>
                 <a
                   href={a.link.href}
-                  target="_blank"
-                  rel="noreferrer"
+                  {...(a.link.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
                   className="mt-2 inline-block underline underline-offset-4"
                 >
                   {a.link.label}
